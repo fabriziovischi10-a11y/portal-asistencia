@@ -54,7 +54,40 @@ h1,h2,h3{font-family:var(--f-disp)}
 .fecha-hoy{width:100%;font-weight:800;color:var(--azul-noche);font-size:.9rem;opacity:.75;text-transform:capitalize}
 
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--azul-noche);box-shadow:0 6px 20px rgba(14,39,86,.25)}
-.tabs-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding-inline:8px}
+.tabs-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);position:relative;padding-inline:8px}
+/* tablero "Hoy" */
+.tb-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tb-top h2{margin:0;font-size:1.5rem;font-weight:900;color:var(--azul);text-transform:capitalize}
+.tb-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+.tb-col{background:rgba(255,255,255,.7);border-radius:22px;padding:12px;border:1px solid var(--linea);min-width:0;animation:sube .5s var(--ease) both;animation-delay:calc(var(--i,0)*.07s)}
+.tb-col>header{display:flex;align-items:center;gap:10px;padding:4px 4px 10px}
+.tb-col>header .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;background:var(--c);flex:none;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.tb-col>header .ic svg{width:22px;height:22px}
+.tb-col>header b{display:block;font-family:var(--f-disp);font-weight:900;color:var(--azul-noche);font-size:1.02rem;line-height:1.15}
+.tb-col>header small{color:var(--tinta-2);font-weight:700;font-size:.78rem}
+.tb-col>header .cnt{margin-left:auto;font-family:var(--f-disp);font-weight:900;font-size:1.6rem;color:var(--c);font-variant-numeric:tabular-nums}
+.tb-dia{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-2);margin:10px 4px 6px}
+.tc{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;background:#fff;border-radius:16px;padding:10px;margin-bottom:8px;box-shadow:var(--sombra);border-left:5px solid var(--c);
+  animation:sube .4s var(--ease) both;animation-delay:calc(min(var(--i,0),15)*.03s);transition:transform .2s}
+.tc:hover{transform:translateY(-2px)}
+.tc .av{width:36px;height:36px;font-size:.75rem;border-radius:11px}
+.tc b{display:block;font-size:.92rem;line-height:1.2}
+.tc small{display:block;color:var(--tinta-2);font-weight:700;font-size:.78rem;margin-top:2px}
+.tc .pill{font-size:.7rem;padding:3px 9px;margin-top:5px}
+.tc .acc{grid-column:1/-1;display:flex;justify-content:flex-end}
+.tc .rg-ok{font-size:.85rem}
+.tb-vacio{text-align:center;color:var(--tinta-2);font-weight:700;font-size:.88rem;padding:22px 8px;border:2px dashed var(--linea);border-radius:16px}
+.parte{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.parte textarea{width:100%;min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;line-height:1.5;border:2px solid var(--linea);border-radius:14px;padding:12px;background:var(--hundido);resize:vertical}
+.parte-acc{display:flex;flex-direction:column;gap:10px}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;padding:16px;font-weight:900;font-family:var(--f-disp);font-size:1.1rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,#2BD266,#1DA851);box-shadow:0 6px 0 #138A40,0 12px 24px rgba(29,168,81,.3);transition:transform .15s,box-shadow .15s}
+.btn-wa:active{transform:translateY(5px);box-shadow:0 1px 0 #138A40}
+.btn-wa svg{width:26px;height:26px}
+.btn-mail{background:linear-gradient(135deg,var(--azul-2),var(--azul));box-shadow:0 6px 0 var(--azul-noche),0 12px 24px rgba(30,77,155,.3)}
+.btn-mail:active{box-shadow:0 1px 0 var(--azul-noche)}
+.parte-cfg{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:14px}
+@media (max-width:1000px){.tb-cols{grid-template-columns:1fr 1fr}.parte{grid-template-columns:1fr}}
+@media (max-width:600px){.tb-cols{grid-template-columns:1fr}.parte-cfg{grid-template-columns:1fr}}
 .tabs-in button{border:0;background:transparent;color:rgba(255,255,255,.72);padding:14px 6px 16px;font-family:var(--f-disp);font-weight:800;font-size:1rem;
   display:flex;align-items:center;justify-content:center;gap:9px;min-height:64px;position:relative;z-index:1;transition:color .25s}
 .tabs-in button:hover{color:#fff}
@@ -148,7 +181,49 @@ label.campo :is(input,select,textarea){font-size:1.12rem;padding:13px 14px;borde
 .btn.chico{min-height:40px;padding:7px 12px;font-size:.88rem;border-radius:11px}
 
 /* historial */
-.filtros{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.stat.rojo b{color:var(--rojo)}
+.est-reg{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;border-radius:10px;padding:4px 10px;font-weight:800;font-size:.82rem}
+.est-reg.prog{background:#EAF1FF;color:var(--azul)}
+.est-reg.curso{background:#FFF1D6;color:#9A5B00}
+.est-reg.cumplido{background:#E3F7EF;color:#0A7356}
+.est-reg.sinconf{background:#E3F7EF;color:#0A7356;box-shadow:inset 0 0 0 2px #F3C24B}
+.rg-undo{border:0;background:transparent;color:inherit;text-decoration:underline;font-weight:800;font-size:.8rem;padding:2px 4px;opacity:.85}
+.regresos{display:grid;gap:12px;margin-bottom:18px;animation:sube .5s var(--ease) both}
+.rg-bloque{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--sombra);border:1px solid var(--linea)}
+.rg-bloque.hoy{background:linear-gradient(135deg,#0F2A5C,#1E4D9B);color:#fff;border:0;box-shadow:0 14px 30px rgba(14,39,86,.3);position:relative;overflow:hidden}
+.rg-bloque.hoy::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(-100%);animation:barrido 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes barrido{60%,100%{transform:translateX(100%)}}
+.rg-bloque.pend{border:2px solid #F3C24B;background:#FFFBEB}
+.rg-cab{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.rg-cab b{display:block;font-family:var(--f-disp);font-size:1.15rem;font-weight:900}
+.rg-bloque.hoy .rg-cab b{color:var(--amarillo)}
+.rg-bloque.pend .rg-cab b{color:#9A5B00}
+.rg-bloque.prox .rg-cab b{color:var(--azul);text-transform:capitalize}
+.rg-cab small{display:block;font-weight:700;opacity:.8}
+.rg-ic{width:46px;height:46px;border-radius:14px;background:var(--amarillo);color:var(--azul-noche);display:grid;place-items:center;flex:none;animation:pulso 1.8s ease-in-out infinite}
+.rg-ic svg{width:26px;height:26px}
+@keyframes pulso{50%{box-shadow:0 0 0 10px rgba(254,212,3,0)}0%{box-shadow:0 0 0 0 rgba(254,212,3,.6)}}
+.rg-fila{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid rgba(127,127,127,.18);animation:sube .4s var(--ease) both;animation-delay:calc(var(--i,0)*.05s)}
+.rg-fila .av{width:40px;height:40px;font-size:.8rem;border-radius:12px}
+.rg-info{min-width:0}
+.rg-info b{display:block}
+.rg-info small{display:block;font-weight:700;font-size:.84rem;opacity:.85}
+.rg-bloque.hoy .rg-info small span{color:var(--amarillo-2)!important}
+.rg-bloque.hoy .btn.lleno{background:var(--amarillo);border-color:var(--amarillo);color:var(--azul-noche)}
+.rg-ok{font-weight:800;color:var(--c-vacaciones);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.rg-bloque.hoy .rg-ok{color:#9CF0CF}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(14,39,86,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fundido .3s ease}
+@keyframes fundido{from{opacity:0}}
+.modal-card{width:min(520px,100%);max-height:calc(100% - 32px);overflow:auto;background:#fff;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:entraModal .5s var(--ease)}
+@keyframes entraModal{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.mr-top{background:linear-gradient(135deg,var(--amarillo),var(--amarillo-2));padding:24px 22px 18px;text-align:center}
+.mr-ic{width:70px;height:70px;margin:0 auto 10px;border-radius:22px;background:var(--azul-noche);color:var(--amarillo);display:grid;place-items:center;animation:pulso 1.8s ease-in-out infinite}
+.mr-ic svg{width:38px;height:38px}
+.mr-top h2{margin:0;color:var(--azul-noche);font-size:1.45rem;font-weight:900}
+.mr-top p{margin:4px 0 0;font-weight:800;color:var(--azul);text-transform:capitalize}
+.mr-lista{padding:10px 22px 16px}
+.modal-card .btn-grande{width:calc(100% - 44px);margin:0 22px 22px}
 .registro{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--sombra);border:1px solid var(--linea);
   animation:sube .45s var(--ease) both;animation-delay:calc(min(var(--i,0),15)*.035s);transition:transform .2s}
 .registro:hover{transform:translateX(3px)}
@@ -421,13 +496,16 @@ h2.sec{margin:0;font-size:1.35rem;color:var(--azul);font-weight:900}
       <div class="stat" style="--i:0"><b id="stActivos">—</b><span>Activos</span></div>
       <div class="stat verde" style="--i:1"><b id="stVacHoy">—</b><span>De vacaciones hoy</span></div>
       <div class="stat" style="--i:2"><b id="stAusHoy">—</b><span>Ausentes hoy</span></div>
+      <div class="stat rojo" style="--i:3"><b id="stVuelven">—</b><span>Retoman hoy</span></div>
     </div>
     <div class="fecha-hoy" id="fechaHoy"></div>
   </div>
 </header>
 <nav class="tabs" role="tablist">
   <div class="tabs-in" id="tabs">
-    <button role="tab" data-vista="registrar" aria-selected="true">
+    <button role="tab" data-vista="hoy" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Hoy</button>
+    <button role="tab" data-vista="registrar" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Registrar</button>
     <button role="tab" data-vista="calendario" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg>Vacaciones
@@ -443,10 +521,37 @@ h2.sec{margin:0;font-size:1.35rem;color:var(--azul);font-weight:900}
 </nav>
 
 <main>
+  <div id="regresos"></div>
   <div class="aviso" id="avisoDb" hidden></div>
 
   <!-- REGISTRAR -->
-  <section id="v-registrar" class="vista">
+  <!-- HOY -->
+  <section id="v-hoy" class="vista" hidden>
+    <div class="tb-top">
+      <h2 id="tbTit">Hoy</h2>
+      <div class="chips" id="tbChips" style="margin:0"></div>
+    </div>
+    <div class="tb-cols" id="tbCols"></div>
+    <div class="tarjeta" style="margin-top:18px">
+      <h2>Parte del día para enviar</h2>
+      <div class="parte">
+        <div><textarea id="parteTxt" readonly aria-label="Mensaje del parte diario"></textarea></div>
+        <div class="parte-acc">
+          <a class="btn-wa" id="btnWa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Enviar por WhatsApp</a>
+          <a class="btn-wa btn-mail" id="btnMail" href="mailto:" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Enviar por mail</a>
+          <button class="btn" id="btnCopiar">Copiar mensaje</button>
+          <p class="saldo-per" style="margin:0">Si el botón de mail no abre tu correo, usá "Copiar mensaje" y pegalo en un mail nuevo.</p>
+        </div>
+      </div>
+      <div class="parte-cfg">
+        <label class="campo">WhatsApp de destino (opcional)<input id="cfgWa" inputmode="tel" placeholder="Ej.: 5493834123456"></label>
+        <label class="campo">Mail de destino (opcional)<input id="cfgMail" type="email" placeholder="nombre@empresa.com"></label>
+        <button class="btn lleno" id="cfgGuardar" style="min-height:54px">Guardar destinos</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-registrar" class="vista" hidden>
     <div class="tarjeta anim" id="paso1" style="--i:0">
       <h2><span class="n"><span>1</span></span>¿Qué querés registrar?</h2>
       <div class="tipos" id="tipos"></div>
@@ -571,6 +676,7 @@ h2.sec{margin:0;font-size:1.35rem;color:var(--azul);font-weight:900}
         <label class="campo">Empleado<input type="search" id="hBusca" placeholder="Apellido, nombre o Nº"></label>
         <label class="campo">Tipo<select id="hTipo"><option value="">Todos</option></select></label>
         <label class="campo">Mes<input type="month" id="hMes"></label>
+        <label class="campo">Estado<select id="hEstado"><option value="">Todos</option><option value="prog">Programado</option><option value="curso">En curso</option><option value="cumplido">Cumplido</option><option value="sinconf">Cumplido sin confirmar</option></select></label>
       </div>
     </div>
     <div id="listaReg"></div>
@@ -610,6 +716,7 @@ h2.sec{margin:0;font-size:1.35rem;color:var(--azul);font-weight:900}
   </section>
 </main>
 <div class="toast" id="toast" hidden></div>
+<div class="modal" id="modalRegreso" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mrTit" id="mrCard"></div></div>
 <canvas id="confeti" hidden></canvas>
 
 <script>
@@ -710,7 +817,7 @@ addEventListener("resize",moverIndicador);
 function mostrar(v){
   vista=v;
   tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.vista===v));
-  ["registrar","calendario","historial","empleados","resumen"].forEach(x=>$("v-"+x).hidden=x!==v);
+  ["hoy","registrar","calendario","historial","empleados","resumen"].forEach(x=>$("v-"+x).hidden=x!==v);
   moverIndicador();
   try{ localStorage.setItem("portal-vista",v); }catch(e){}
   if(v!=="calendario") $("confBar").hidden=true;
@@ -1061,7 +1168,160 @@ function renderCalendario(){
 }
 
 // ---------- historial ----------
-["hBusca","hTipo","hMes"].forEach(id=>$(id).addEventListener("input",renderHistorial));
+["hBusca","hTipo","hMes","hEstado"].forEach(id=>$(id).addEventListener("input",renderHistorial));
+
+// ---------- regresos ----------
+// El empleado retoma el día siguiente al último día; si cae domingo o feriado, el siguiente día laborable.
+const AVISAN=["descanso","vacaciones"];
+function siguienteLaboral(iso){ let d=sumar(iso,1); while(new Date(toUTC(d)).getUTCDay()===0||(FERIADOS[d]&&!FERIADOS[d].nl)) d=sumar(d,1); return d; }
+const retornoDe=r=>siguienteLaboral(r.hasta);
+const nomDia=iso=>new Date(toUTC(iso)).toLocaleDateString("es-AR",{weekday:"long",timeZone:"UTC"});
+function estadoReg(r){
+  const h=hoyISO();
+  if(r.desde>h) return {k:"prog",txt:`Programado · empieza el ${fmt(r.desde)}`};
+  if(r.hasta>=h) return {k:"curso",txt:`En curso · retoma el ${nomDia(retornoDe(r))} ${fmt(retornoDe(r))}`};
+  const ret=retornoDe(r);
+  if(ret>h) return {k:"curso",txt:`Terminó · retoma el ${nomDia(ret)} ${fmt(ret)}`};
+  return {k:r.confirmado?"cumplido":"sinconf",txt:r.confirmado?`Cumplido ✓ Retomó sus funciones el ${fmt(ret)} · confirmado ${new Date(r.confirmado).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`:`Cumplido ✓ Retomó sus funciones el ${nomDia(ret)} ${fmt(ret)}`};
+}
+// Si otro registro del mismo empleado cubre el día de regreso, todavía no vuelve.
+const siguePausado=(r,dia)=>registros.some(o=>o.id!==r.id&&o.legajo===r.legajo&&o.desde<=dia&&o.hasta>=dia);
+function regresos(){
+  const h=hoyISO(), prox=siguienteLaboral(h), lim=sumar(h,-14);
+  const base=registros.filter(r=>AVISAN.includes(r.tipo)&&r.legajo);
+  return {
+    hoy: base.filter(r=>retornoDe(r)===h&&!siguePausado(r,h)),
+    prox: base.filter(r=>retornoDe(r)===prox&&r.hasta<prox&&!siguePausado(r,prox)),
+    pend: base.filter(r=>{ const t=retornoDe(r); return t<h&&t>=lim&&!r.confirmado&&!siguePausado(r,t); })
+  };
+}
+async function confirmarRegreso(id,valor){
+  if(!db) return;
+  try{ await db.collection("registros").doc(id).update({confirmado:valor?new Date().toISOString():null}); toast(valor?"Regreso confirmado":"Confirmación quitada"); }
+  catch(err){ toast(errorTxt(err),true); }
+}
+const filaRegreso=(r,i,conBoton=true)=>{
+  const t=T[r.tipo], e=empPorLeg(r.legajo)||{apellido:r.empleado,nombre:"",puesto:r.puesto||""};
+  return `<div class="rg-fila" style="--i:${i};--c:${t.color}"><span class="av" style="--hue:${hue(r.legajo)}">${esc(iniciales(e))}</span>
+    <div class="rg-info"><b>${esc(r.empleado)}</b><small>${esc(e.puesto||"")} · vuelve de <span style="color:${t.color}">${t.nombre.toLowerCase()}</span> (${r.desde===r.hasta?fmt(r.desde):`${fmt(r.desde)} al ${fmt(r.hasta)}`})</small></div>
+    ${conBoton?(r.confirmado?`<span class="rg-ok">✓ Se presentó <button class="rg-undo" data-desconf="${r.id}">deshacer</button></span>`:`<button class="btn lleno chico" data-conf="${r.id}">Se presentó ✓</button>`):""}</div>`;
+};
+let rgAbierto=null;
+function renderRegresos(){
+  const box=$("regresos");
+  if(!cargoReg||!db){ box.innerHTML=""; return; }
+  const todo=regresos(), {pend}=todo;
+  contar($("stVuelven"),new Set(todo.hoy.map(r=>r.legajo)).size);
+  // En "Hoy" las columnas ya muestran quién retorna: la franja solo deja los pendientes de confirmar.
+  const hoy=vista==="hoy"?[]:todo.hoy, prox=vista==="hoy"?[]:todo.prox;
+  if(!hoy.length&&!prox.length&&!pend.length){ box.innerHTML=""; abrirSiCorresponde(todo.hoy); return; }
+  const p=siguienteLaboral(hoyISO());
+  box.innerHTML=`<div class="regresos">
+    ${hoy.length?`<div class="rg-bloque hoy"><div class="rg-cab"><span class="rg-ic">${svg('<path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/>',2.6)}</span><div><b>Hoy retoman sus funciones</b><small>${hoy.length} empleado${hoy.length>1?"s":""} · confirmá cuando se presenten</small></div></div>${hoy.map((r,i)=>filaRegreso(r,i)).join("")}</div>`:""}
+    ${pend.length?`<div class="rg-bloque pend"><div class="rg-cab"><b>Regresos sin confirmar</b><small>Ya tenían que volver. Confirmá si se presentaron.</small></div>${pend.map((r,i)=>filaRegreso(r,i)).join("")}</div>`:""}
+    ${prox.length?`<div class="rg-bloque prox"><div class="rg-cab"><b>El ${nomDia(p)} ${fmt(p)} vuelven</b><small>${prox.length} empleado${prox.length>1?"s":""}</small></div>${prox.map((r,i)=>filaRegreso(r,i,false)).join("")}</div>`:""}
+  </div>`;
+  abrirSiCorresponde(todo.hoy);
+}
+// Cartel emergente una vez por día (por dispositivo) cuando hay regresos hoy.
+function abrirSiCorresponde(hoy){
+  const clave="portal-aviso-"+hoyISO(); let visto=false;
+  try{ visto=localStorage.getItem(clave)===String(hoy.length); }catch(e){}
+  if(hoy.length&&!visto&&rgAbierto!==hoyISO()){ rgAbierto=hoyISO(); abrirModal(hoy); }
+  else if(!$("modalRegreso").hidden) abrirModal(hoy,true);
+}
+function abrirModal(hoy,solo){
+  const m=$("modalRegreso");
+  $("mrCard").innerHTML=`<div class="mr-top"><span class="mr-ic">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',2.4)}</span>
+      <h2 id="mrTit">Hoy retoman sus funciones</h2><p>${new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"})}</p></div>
+    <div class="mr-lista">${hoy.length?hoy.map((r,i)=>filaRegreso(r,i)).join(""):`<div class="vacio">Ya no hay regresos pendientes para hoy.</div>`}</div>
+    <button class="btn-grande azul" id="mrOk">ENTENDIDO</button>`;
+  if(!solo){ m.hidden=false; m.style.animation="none"; m.offsetHeight; m.style.animation=""; }
+  $("mrOk").onclick=()=>{ m.hidden=true; try{ localStorage.setItem("portal-aviso-"+hoyISO(),String(hoy.length)); }catch(e){} };
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-conf]"), d=e.target.closest("[data-desconf]");
+  if(c) confirmarRegreso(c.dataset.conf,true);
+  if(d) confirmarRegreso(d.dataset.desconf,false);
+});
+$("modalRegreso").addEventListener("click",e=>{ if(e.target.id==="modalRegreso") $("mrOk").click(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("modalRegreso").hidden) $("mrOk").click(); });
+// ---------- tablero "Hoy" ----------
+let tbFiltro="", avisosCfg={};
+const diaEtiqueta=iso=>{ const h=hoyISO(); if(iso===h) return "Hoy"; if(iso===sumar(h,1)) return "Mañana"; if(iso===sumar(h,-1)) return "Ayer"; return `${nomDia(iso)} ${fmt(iso).slice(0,5)}`; };
+$("tbChips").addEventListener("click",e=>{ const b=e.target.closest("[data-tf]"); if(!b) return; tbFiltro=b.dataset.tf; renderHoy(); });
+function datosTablero(filtro){
+  const h=hoyISO(), lim=sumar(h,14), regs=registros.filter(r=>r.legajo&&T[r.tipo]&&(!filtro||r.tipo===filtro));
+  return {
+    afuera: regs.filter(r=>r.desde<=h&&r.hasta>=h).sort((a,b)=>a.hasta.localeCompare(b.hasta)),
+    salen: regs.filter(r=>r.desde>h&&r.desde<=lim).sort((a,b)=>a.desde.localeCompare(b.desde)),
+    vuelven: regs.filter(r=>{ const t=retornoDe(r); return t>=h&&t<=sumar(h,7)&&!siguePausado(r,t); }).sort((a,b)=>retornoDe(a).localeCompare(retornoDe(b))),
+    despues: regs.filter(r=>r.desde>lim).sort((a,b)=>a.desde.localeCompare(b.desde))
+  };
+}
+function tarjeta(r,i,modo){
+  const t=T[r.tipo], e=empPorLeg(r.legajo)||{apellido:r.empleado,nombre:"",puesto:r.puesto||""}, ret=retornoDe(r), h=hoyISO();
+  const linea=modo==="afuera"?(r.desde===h?`Salió hoy · vuelve el ${diaEtiqueta(ret).toLowerCase()}`:`Desde ${fmt(r.desde).slice(0,5)} · vuelve el ${diaEtiqueta(ret).toLowerCase()}`)
+    :modo==="vuelven"?`Último día ${fmt(r.hasta).slice(0,5)} · ${r.dias} día${r.dias==1?"":"s"}`
+    :`${r.desde===r.hasta?fmt(r.desde).slice(0,5):`Del ${fmt(r.desde).slice(0,5)} al ${fmt(r.hasta).slice(0,5)}`} · ${r.dias} día${r.dias==1?"":"s"}`;
+  const acc=modo==="vuelven"&&ret===h&&AVISAN.includes(r.tipo)?`<div class="acc">${r.confirmado?`<span class="rg-ok">✓ Se presentó <button class="rg-undo" data-desconf="${r.id}">deshacer</button></span>`:`<button class="btn lleno chico" data-conf="${r.id}">Se presentó ✓</button>`}</div>`:"";
+  return `<div class="tc" style="--c:${t.color};--i:${i}"><span class="av" style="--hue:${hue(r.legajo)}">${esc(iniciales(e))}</span>
+    <div style="min-width:0"><b>${esc(r.empleado)}</b><small>${esc(e.puesto||"")}</small><small>${linea}</small><span class="pill" style="--c:${t.color}">${t.nombre}</span></div>${acc}</div>`;
+}
+function columna(i,c,icono,titulo,sub,lista,modo,agrupar){
+  let cuerpo="";
+  if(!lista.length) cuerpo=`<div class="tb-vacio">Nadie</div>`;
+  else if(agrupar){ let ult=""; lista.forEach((r,k)=>{ const d=agrupar(r); if(d!==ult){ const et=modo==="despues"?`${MESES[Number(d.slice(5,7))-1]} ${d.slice(0,4)}`:diaEtiqueta(d); cuerpo+=`<div class="tb-dia">${et}</div>`; ult=d; } cuerpo+=tarjeta(r,k,modo); }); }
+  else cuerpo=lista.map((r,k)=>tarjeta(r,k,modo)).join("");
+  return `<section class="tb-col" style="--c:${c};--i:${i}"><header><span class="ic">${svg(icono,2.4)}</span><div><b>${titulo}</b><small>${sub}</small></div><span class="cnt">${lista.length}</span></header>${cuerpo}</section>`;
+}
+function renderHoy(){
+  $("tbTit").textContent=new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
+  $("tbChips").innerHTML=[`<button class="chip" data-tf="" aria-pressed="${tbFiltro===""}">Todo</button>`].concat(TIPOS.map(t=>`<button class="chip" data-tf="${t.id}" aria-pressed="${tbFiltro===t.id}">${t.nombre}</button>`)).join("");
+  if(!cargoReg){ $("tbCols").innerHTML=`<div class="vacio" style="grid-column:1/-1">Cargando…</div>`; return; }
+  const d=datosTablero(tbFiltro);
+  $("tbCols").innerHTML=
+    columna(0,"var(--rojo)",'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',"Están afuera hoy","Descanso, vacaciones o ausencia",d.afuera,"afuera")+
+    columna(1,"var(--c-feriado)",'<path d="M5 12h14M13 6l6 6-6 6"/>',"Salen","Próximos 14 días",d.salen,"salen",r=>r.desde)+
+    columna(2,"var(--c-vacaciones)",'<path d="M19 12H5M11 6l-6 6 6 6"/>',"Retoman","Hoy y próximos 7 días",d.vuelven,"vuelven",r=>retornoDe(r))+
+    columna(3,"var(--azul-2)",'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',"Pendientes","Programados más adelante",d.despues,"despues",r=>r.desde.slice(0,7)+"-01");
+  renderParte();
+}
+function textoParte(){
+  const h=hoyISO(), d=datosTablero(""), lin=r=>{ const e=empPorLeg(r.legajo)||{puesto:r.puesto||""}; return `• ${r.empleado}${e.puesto?` (${e.puesto})`:""}`; };
+  const salenHoy=d.afuera.filter(r=>r.desde===h), vuelvenHoy=d.vuelven.filter(r=>retornoDe(r)===h);
+  const prox=siguienteLaboral(h), salenProx=d.salen.filter(r=>r.desde<=prox), vuelvenProx=d.vuelven.filter(r=>retornoDe(r)===prox);
+  const bloque=(tit,l,extra)=>l.length?`\n*${tit}*\n${l.map(r=>lin(r)+" – "+T[r.tipo].nombre+extra(r)).join("\n")}\n`:"";
+  let m=`*PORTAL DISTRIBUIDORA – Parte del ${nomDia(h)} ${fmt(h)}*\n`;
+  m+=bloque(`SALEN HOY (${salenHoy.length})`,salenHoy,r=>`, vuelve el ${nomDia(retornoDe(r))} ${fmt(retornoDe(r)).slice(0,5)}`);
+  m+=bloque(`RETOMAN HOY (${vuelvenHoy.length})`,vuelvenHoy,r=>"");
+  m+=bloque(`AFUERA HOY (${d.afuera.length})`,d.afuera.filter(r=>r.desde!==h),r=>`, vuelve el ${fmt(retornoDe(r)).slice(0,5)}`);
+  m+=bloque(`SALEN EL ${nomDia(prox).toUpperCase()} ${fmt(prox).slice(0,5)} (${salenProx.length})`,salenProx,r=>` hasta ${fmt(r.hasta).slice(0,5)}`);
+  m+=bloque(`RETOMAN EL ${nomDia(prox).toUpperCase()} ${fmt(prox).slice(0,5)} (${vuelvenProx.length})`,vuelvenProx,r=>"");
+  if(!salenHoy.length&&!vuelvenHoy.length&&!d.afuera.length&&!salenProx.length&&!vuelvenProx.length) m+="\nSin novedades: todo el personal está trabajando.\n";
+  return m.trim();
+}
+function renderParte(){
+  const m=textoParte(); $("parteTxt").value=m;
+  const num=(avisosCfg.whatsapp||"").replace(/\D/g,""), mail=avisosCfg.email||"";
+  $("btnWa").href=`https://wa.me/${num}?text=${encodeURIComponent(m)}`;
+  $("btnMail").href=`mailto:${encodeURIComponent(mail).replace("%40","@")}?subject=${encodeURIComponent("Parte de personal "+fmt(hoyISO()))}&body=${encodeURIComponent(m.replace(/\*/g,""))}`;
+}
+function pintarCfgAvisos(){ if(document.activeElement!==$("cfgWa")) $("cfgWa").value=avisosCfg.whatsapp||""; if(document.activeElement!==$("cfgMail")) $("cfgMail").value=avisosCfg.email||""; }
+$("cfgGuardar").addEventListener("click",async()=>{
+  if(!db){ toast("Sin conexión con la base de datos.",true); return; }
+  try{ await db.doc("config/avisos").set({whatsapp:$("cfgWa").value.replace(/\D/g,""),email:$("cfgMail").value.trim()}); toast("Destinos guardados"); }
+  catch(err){ toast(errorTxt(err),true); }
+});
+$("btnCopiar").addEventListener("click",()=>{
+  const ta=$("parteTxt"), ok=()=>toast("Mensaje copiado");
+  try{ navigator.clipboard.writeText(ta.value).then(ok,()=>{ ta.select(); toast("Seleccioné el texto: copialo con Ctrl+C"); }); }
+  catch(e){ ta.select(); toast("Seleccioné el texto: copialo con Ctrl+C"); }
+});
+
+// Si la app queda abierta, al cambiar el día vuelve a calcular los avisos.
+let diaActual=hoyISO();
+setInterval(()=>{ if(hoyISO()!==diaActual){ diaActual=hoyISO(); render(); } },60000);
 let borrando=null;
 async function borrarDesde(e,repintar){
   const b=e.target.closest("[data-borrar]"); if(!b) return; const id=b.dataset.borrar;
@@ -1071,9 +1331,10 @@ async function borrarDesde(e,repintar){
 }
 $("listaReg").addEventListener("click",e=>borrarDesde(e,renderHistorial));
 function filtrados(){
-  const q=$("hBusca").value.trim(),t=$("hTipo").value,m=$("hMes").value;
+  const q=$("hBusca").value.trim(),t=$("hTipo").value,m=$("hMes").value,es=$("hEstado").value;
   return registros.filter(r=>{
     if(t&&r.tipo!==t) return false;
+    if(es){ const k=estadoReg(r).k; if(es==="cumplido"?!(k==="cumplido"||k==="sinconf"):k!==es) return false; }
     if(m){ if(r.hasta<m+"-01"||r.desde>m+"-31") return false; }
     if(q){ const e=empPorLeg(r.legajo)||{legajo:r.legajo,apellido:r.empleado,nombre:"",puesto:r.puesto||""}; if(!coincide(e,q)) return false; }
     return true;
@@ -1088,7 +1349,8 @@ function renderHistorial(){
     return `<div class="registro" style="--c:${t.color};--i:${i}"><div class="ic">${svg(t.icono,2.4)}</div>
       <div class="info"><div class="q">${esc(r.empleado)} <span class="pill" style="--c:${t.color}">${t.nombre}</span></div>
       <div class="d">${r.legajo?`Nº ${pad(r.legajo,3)} · `:""}${r.desde===r.hasta?fmt(r.desde):`Del ${fmt(r.desde)} al ${fmt(r.hasta)}`} · ${r.dias} día${r.dias==1?"":"s"}</div>
-      ${r.nota?`<div class="obs">${esc(r.nota)}</div>`:""}</div>
+      ${r.nota?`<div class="obs">${esc(r.nota)}</div>`:""}
+      ${(()=>{ const st=estadoReg(r); return `<div class="est-reg ${st.k}">${esc(st.txt)}${st.k==="sinconf"&&AVISAN.includes(r.tipo)?` <button class="rg-undo" data-conf="${r.id}">confirmar regreso</button>`:""}</div>`; })()}</div>
       <div class="acc"><button class="btn peligro ${borrando===r.id?"confirmar":""}" data-borrar="${r.id}">${borrando===r.id?"¿Seguro? Tocá de nuevo":"Borrar"}</button></div></div>`;
   }).join("");
 }
@@ -1221,7 +1483,8 @@ function renderResumen(){
 }
 
 function render(){
-  renderStats();
+  renderStats(); renderRegresos();
+  if(vista==="hoy") renderHoy();
   if(vista==="registrar") renderRegistrar();
   if(vista==="calendario") renderCalendario();
   if(vista==="historial") renderHistorial();
@@ -1230,7 +1493,8 @@ function render(){
 }
 
 // ---------- arranque ----------
-try{ const v=localStorage.getItem("portal-vista"); if(v&&$("v-"+v)) mostrar(v); else mostrar("registrar"); }catch(e){ mostrar("registrar"); }
+// La app siempre abre en "Hoy"; un enlace con #registrar, #historial, etc. abre esa pestaña.
+{ const v=location.hash.slice(1); mostrar(v&&$("v-"+v)?v:"hoy"); }
 requestAnimationFrame(moverIndicador);
 if(document.fonts) document.fonts.ready.then(moverIndicador);
 
@@ -1260,6 +1524,7 @@ function crearDownloads(){ return {save:async({filename,data})=>{
   downloads=crearDownloads(); $("exportar").hidden=false;
   db.collection("empleados").orderBy("legajo").onSnapshot(s=>{ empleados=s.docs.map(d=>({id:d.id,...d.data()})); cargoEmp=true; render(); },err=>{ console.error(err); sinDb(); });
   db.collection("registros").orderBy("desde","desc").limit(1000).onSnapshot(s=>{ registros=s.docs.map(d=>({id:d.id,...d.data()})); cargoReg=true; render(); },err=>{ console.error(err); sinDb(); });
+  db.doc("config/avisos").onSnapshot(s=>{ avisosCfg=s.exists?s.data():{}; pintarCfgAvisos(); if(vista==="hoy") renderHoy(); },err=>console.error(err));
   db.doc("config/calendario").onSnapshot(s=>{ cfg=s.exists?s.data():null; cfgCargada=true; if(vista==="calendario") renderCandado(); },err=>console.error(err));
   render();
 })();
