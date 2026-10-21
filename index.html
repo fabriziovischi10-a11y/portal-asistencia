@@ -481,6 +481,89 @@ h2.sec{margin:0;font-size:1.35rem;color:var(--azul);font-weight:900}
   .stat{min-width:0;flex:1 1 90px}
   .mes-cab h3{font-size:1.25rem}
 }
+/* resumen + gráficos */
+.r-ctrl{display:flex;gap:10px;flex-wrap:wrap}
+.r-ctrl .campo{min-width:130px}
+.r-ctrl select{padding:10px 12px!important;font-size:1rem!important}
+.r-check{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--tinta-2);font-size:.9rem;cursor:pointer}
+.r-check input{width:20px;height:20px;accent-color:var(--azul)}
+.r-lead{margin:0 0 14px;font-weight:700;color:var(--tinta-2);font-size:1.02rem}
+.r-lead b{color:var(--azul-noche)}
+.tot-n{display:block;font-family:var(--f-disp);font-weight:800;font-size:.95rem}
+.tot-u{display:block;font-size:.75rem;font-weight:800;opacity:.85;text-transform:uppercase;letter-spacing:.06em;margin-top:-2px}
+.tot small{display:block;font-size:.78rem;font-weight:700;opacity:.92;margin-top:6px}
+.r-graf{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.r-graf .tarjeta{margin:0;min-width:0}
+.g-ancha{grid-column:1/-1}
+.g-cab{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.g-cab h2{margin:0!important}
+.g-sub{font-size:.82rem;font-weight:700;color:var(--tinta-2)}
+.leyenda-g{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;font-weight:700;color:var(--tinta-2)}
+.leyenda-g i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.svg-g{width:100%;height:auto;display:block;overflow:visible}
+.g-grid{stroke:var(--linea);stroke-width:1}
+.g-grid.base{stroke:#CFC6A6}
+.g-eje{fill:var(--tinta-2);font-size:11px;font-weight:700;font-family:var(--f-txt)}
+.g-eje.on{fill:var(--azul-noche);font-weight:900}
+.g-val{fill:var(--tinta);font-size:12px;font-weight:800;font-family:var(--f-disp)}
+.g-col{transform-box:fill-box;transform-origin:bottom;animation:creceY .7s var(--ease) both;animation-delay:calc(var(--i,0)*.04s)}
+@keyframes creceY{from{transform:scaleY(0)}}
+.g-hit{cursor:pointer}
+.g-hit:hover{fill:rgba(30,77,155,.06)}
+.hb{display:flex;flex-direction:column;gap:6px}
+.hb-f{display:grid;grid-template-columns:minmax(120px,190px) 1fr 74px;gap:12px;align-items:center;padding:5px 6px;border-radius:12px;animation:sube .4s var(--ease) both;animation-delay:calc(var(--i,0)*.04s)}
+.hb-f:hover{background:var(--hundido)}
+.hb-f.click{cursor:pointer}
+.hb-l{display:flex;gap:8px;align-items:center;min-width:0}
+.hb-l .av{width:30px;height:30px;font-size:.7rem;border-radius:9px}
+.hb-l b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-l small{display:block;font-size:.74rem;font-weight:700;color:var(--tinta-2)}
+.hb-l>span{min-width:0}
+.hb-t{display:flex;gap:2px;height:16px;background:var(--hundido);border-radius:5px;overflow:hidden}
+.hb-t i{display:block;height:100%;transform-origin:left;animation:crece .7s var(--ease) both}
+.hb-t i:last-child{border-radius:0 5px 5px 0}
+.hb-v{text-align:right;font-family:var(--f-disp);font-weight:900;font-variant-numeric:tabular-nums;color:var(--tinta)}
+.hb-v small{font-family:var(--f-txt);font-weight:700;font-size:.72rem;color:var(--tinta-2)}
+.tip{position:fixed;z-index:70;pointer-events:none;background:var(--azul-noche);color:#fff;border-radius:12px;padding:10px 12px;font-size:.85rem;min-width:170px;max-width:260px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.tip b{display:block;font-family:var(--f-disp);margin-bottom:4px;color:var(--amarillo)}
+.tip-f{display:flex;align-items:center;gap:6px;font-weight:700;padding:1px 0}
+.tip-f i{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
+.tip-f span{margin-left:auto;font-variant-numeric:tabular-nums}
+.tip-f.tot{border-top:1px solid rgba(255,255,255,.25);margin-top:4px;padding-top:4px}
+table.ordenable th.ord{cursor:pointer;user-select:none}
+table.ordenable th.ord:hover{background:var(--azul)}
+.veces{display:block;font-size:.7rem;color:var(--tinta-2);font-weight:700}
+.mini-bar{display:flex;gap:1px;width:80px;height:6px;margin:4px 0 0 auto;border-radius:4px;overflow:hidden;background:var(--hundido)}
+.mini-bar i{display:block;height:100%}
+tr.sel td{background:#EAF1FF}
+.rd-fila.click{cursor:pointer;border-radius:12px}
+.rd-fila.click:hover{background:var(--hundido)}
+.persona{animation:sube .45s var(--ease) both;border-top:6px solid var(--azul-2)}
+.p-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.ph{max-height:420px;overflow:auto;padding-right:4px}
+.ph-mes{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-2);margin:12px 0 6px;position:sticky;top:0;background:#fff;padding:4px 0;z-index:1}
+.ph-f{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;padding:8px 0;border-bottom:1px solid var(--linea);animation:sube .35s var(--ease) both;animation-delay:calc(min(var(--i,0),20)*.025s)}
+.ph-d{display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-size:.7rem;font-weight:900;text-transform:uppercase;line-height:1}
+.ph-d b{font-family:var(--f-disp);font-size:1.25rem;line-height:1.05}
+.ph-f small{color:var(--tinta-2);font-weight:700}
+.ph-nota{display:block;font-style:italic;margin-top:2px}
+/* historial agrupado */
+.h-grupo{background:#fff;border-radius:20px;box-shadow:var(--sombra);border:1px solid var(--linea);margin-bottom:16px;overflow:clip;animation:sube .45s var(--ease) both}
+.h-cab{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 16px;background:color-mix(in srgb,var(--c) 9%,#fff);border-left:6px solid var(--c);position:sticky;top:64px;z-index:2}
+.h-cab b{display:block;font-family:var(--f-disp);font-weight:900;font-size:1.15rem;color:var(--azul-noche);text-transform:capitalize}
+.h-cab small{font-weight:700;color:var(--tinta-2)}
+.h-cuenta{display:flex;gap:6px;flex-wrap:wrap}
+.h-cuenta .pill{font-size:.72rem}
+.h-f{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--linea);animation:sube .35s var(--ease) both;animation-delay:calc(var(--i,0)*.02s);transition:background .2s}
+.h-f:hover{background:#FFFDF3}
+.h-info{min-width:0}
+.h-info .q{display:flex;gap:10px;align-items:center}
+.h-info .q .av{width:32px;height:32px;font-size:.7rem;border-radius:10px}
+.h-info .q small{display:block;font-weight:700;color:var(--tinta-2);font-size:.78rem}
+.h-det{margin-top:6px;font-weight:700;color:var(--tinta-2);font-size:.9rem;font-variant-numeric:tabular-nums}
+.h-det b{color:var(--tinta)}
+@media (max-width:860px){.r-graf{grid-template-columns:1fr}.p-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.hb-f{grid-template-columns:100px 1fr 58px;gap:8px}.h-f{grid-template-columns:44px 1fr;padding:12px}.h-f>.btn{grid-column:2;justify-self:start}.h-cab{top:62px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -706,16 +789,36 @@ h2.sec{margin:0;font-size:1.35rem;color:var(--azul);font-weight:900}
 
   <!-- RESUMEN -->
   <section id="v-resumen" class="vista" hidden>
-    <div class="fila-acc"><h2 class="sec">Días por empleado</h2>
-      <label class="campo" style="flex-direction:row;align-items:center;gap:10px">Año <select id="rAnio"></select></label></div>
+    <div class="fila-acc"><h2 class="sec">Resumen</h2>
+      <div class="r-ctrl">
+        <label class="campo">Año<select id="rAnio"></select></label>
+        <label class="campo">Mes<select id="rMes"></select></label>
+        <label class="campo">Puesto<select id="rPuesto"></select></label>
+      </div></div>
+    <p class="r-lead" id="rLead"></p>
     <div class="totales" id="rTotales"></div>
     <div class="tarjeta rdetalle" id="rDetalle" hidden></div>
-    <p id="rFeriados" style="font-weight:700;color:var(--tinta-2);margin:0 0 12px"></p>
-    <div class="tabla-wrap"><table>
-      <thead id="rCab"></thead><tbody id="rCuerpo"></tbody></table></div>
+    <div class="r-graf">
+      <div class="tarjeta g-ancha"><div class="g-cab"><h2>Días por mes</h2><div class="leyenda-g" id="leyMeses"></div></div><div id="gMeses" class="graf"></div></div>
+      <div class="tarjeta"><div class="g-cab"><h2>Cuántas personas, por motivo</h2></div><div id="gPersonas"></div></div>
+      <div class="tarjeta"><div class="g-cab"><h2>Días por puesto</h2><div class="leyenda-g" id="leyPuestos"></div></div><div id="gPuestos"></div></div>
+      <div class="tarjeta g-ancha"><div class="g-cab"><h2>Quiénes más faltaron</h2><span class="g-sub">Ausencias y enfermedad · tocá un nombre para ver su historial</span></div><div id="gTop"></div></div>
+    </div>
+    <div class="tarjeta persona" id="rPersona" hidden></div>
+    <div class="tarjeta">
+      <div class="fila-acc" style="margin-bottom:12px"><h2 style="margin:0">Historial por persona</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;flex:1 1 300px;justify-content:flex-end">
+          <label class="r-check"><input type="checkbox" id="rSoloDatos"> Solo con novedades</label>
+          <div class="buscador" style="flex:1 1 220px;max-width:320px;margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="rBusca" placeholder="Buscar persona"></div>
+        </div></div>
+      <div class="tabla-wrap" style="box-shadow:none;max-height:640px;overflow:auto"><table class="ordenable">
+        <thead id="rCab"></thead><tbody id="rCuerpo"></tbody></table></div>
+      <p class="saldo-per" style="margin:10px 0 0">Tocá una persona para ver todo su historial. Tocá el título de una columna para ordenar.</p>
+    </div>
   </section>
 </main>
 <div class="toast" id="toast" hidden></div>
+<div class="tip" id="tip" hidden></div>
 <div class="modal" id="modalRegreso" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mrTit" id="mrCard"></div></div>
 <canvas id="confeti" hidden></canvas>
 
@@ -1344,14 +1447,29 @@ function renderHistorial(){
   const lista=filtrados();
   if(!cargoReg){ $("listaReg").innerHTML=`<div class="vacio">Cargando registros…</div>`; return; }
   if(!lista.length){ $("listaReg").innerHTML=`<div class="vacio">${registros.length?"No hay registros con esos filtros.":"Todavía no hay nada registrado. Usá la pestaña Registrar para cargar el primer descanso, vacación o ausencia."}</div>`; return; }
-  $("listaReg").innerHTML=lista.map((r,i)=>{
-    const t=T[r.tipo]||{nombre:r.tipo,color:"var(--azul)",icono:""};
-    return `<div class="registro" style="--c:${t.color};--i:${i}"><div class="ic">${svg(t.icono,2.4)}</div>
-      <div class="info"><div class="q">${esc(r.empleado)} <span class="pill" style="--c:${t.color}">${t.nombre}</span></div>
-      <div class="d">${r.legajo?`Nº ${pad(r.legajo,3)} · `:""}${r.desde===r.hasta?fmt(r.desde):`Del ${fmt(r.desde)} al ${fmt(r.hasta)}`} · ${r.dias} día${r.dias==1?"":"s"}</div>
-      ${r.nota?`<div class="obs">${esc(r.nota)}</div>`:""}
-      ${(()=>{ const st=estadoReg(r); return `<div class="est-reg ${st.k}">${esc(st.txt)}${st.k==="sinconf"&&AVISAN.includes(r.tipo)?` <button class="rg-undo" data-conf="${r.id}">confirmar regreso</button>`:""}</div>`; })()}</div>
-      <div class="acc"><button class="btn peligro ${borrando===r.id?"confirmar":""}" data-borrar="${r.id}">${borrando===r.id?"¿Seguro? Tocá de nuevo":"Borrar"}</button></div></div>`;
+  // Orden: próximos (el más cercano primero), en curso, y después lo cumplido agrupado por mes (más nuevo primero).
+  const h=hoyISO(), grupos=[];
+  const prox=lista.filter(r=>r.desde>h).sort((a,b)=>a.desde.localeCompare(b.desde));
+  const curso=lista.filter(r=>r.desde<=h&&r.hasta>=h).sort((a,b)=>a.hasta.localeCompare(b.hasta));
+  const pasados=lista.filter(r=>r.hasta<h).sort((a,b)=>b.desde.localeCompare(a.desde)||a.empleado.localeCompare(b.empleado));
+  if(curso.length) grupos.push({id:"curso",tit:"En curso",sub:"Están afuera ahora",regs:curso,c:"var(--rojo)"});
+  if(prox.length) grupos.push({id:"prox",tit:"Próximos",sub:"Programados, del más cercano al más lejano",regs:prox,c:"var(--azul-2)"});
+  const pm=new Map(); pasados.forEach(r=>{ const k=r.desde.slice(0,7); if(!pm.has(k)) pm.set(k,[]); pm.get(k).push(r); });
+  pm.forEach((regs,k)=>grupos.push({id:k,tit:`${MESES[Number(k.slice(5))-1]} ${k.slice(0,4)}`,sub:"Cumplidos",regs,c:"var(--c-vacaciones)"}));
+  let i=0;
+  $("listaReg").innerHTML=grupos.map(g=>{
+    const cuenta=TIPOS.map(t=>{ const n=g.regs.filter(r=>r.tipo===t.id).length; return n?`<span class="pill" style="--c:${t.color}">${n} ${t.nombre.toLowerCase()}</span>`:""; }).join("");
+    return `<section class="h-grupo" style="--c:${g.c}"><header class="h-cab"><div><b>${g.tit}</b><small>${g.sub} · ${g.regs.length} registro${g.regs.length==1?"":"s"}</small></div><div class="h-cuenta">${cuenta}</div></header>
+      ${g.regs.map(r=>{
+        const t=T[r.tipo]||{nombre:r.tipo,color:"var(--azul)",icono:""}, st=estadoReg(r), e=empPorLeg(r.legajo);
+        return `<div class="h-f" style="--c:${t.color};--i:${Math.min(i++,30)}">
+          <span class="ph-d"><b>${r.desde.slice(8)}</b>${MESES[Number(r.desde.slice(5,7))-1].slice(0,3)}</span>
+          <div class="h-info"><div class="q">${e?`<span class="av" style="--hue:${hue(r.legajo)}">${esc(iniciales(e))}</span>`:""}<span><b>${esc(r.empleado)}</b><small>${r.legajo?`Nº ${pad(r.legajo,3)} · ${esc(puestoDe(r))}`:""}</small></span></div>
+            <div class="h-det"><span class="pill" style="--c:${t.color}">${t.nombre}</span> ${r.desde===r.hasta?fmt(r.desde):`${fmt(r.desde)} → ${fmt(r.hasta)}`} · <b>${r.dias} día${r.dias==1?"":"s"}</b></div>
+            ${r.nota?`<div class="obs">${esc(r.nota)}</div>`:""}
+            <div class="est-reg ${st.k}">${esc(st.txt)}${st.k==="sinconf"&&AVISAN.includes(r.tipo)?` <button class="rg-undo" data-conf="${r.id}">confirmar regreso</button>`:""}</div></div>
+          <button class="btn peligro chico ${borrando===r.id?"confirmar":""}" data-borrar="${r.id}">${borrando===r.id?"¿Seguro?":"Borrar"}</button></div>`;
+      }).join("")}</section>`;
   }).join("");
 }
 $("exportar").addEventListener("click",async()=>{
@@ -1429,57 +1547,190 @@ function renderEmpleados(){
 }
 
 // ---------- resumen ----------
-$("rAnio").addEventListener("change",renderResumen);
+const rst={mes:0, puesto:"", orden:{col:"total",dir:-1}, persona:null};
 let rSel=null, rAnim=false;
+const diasEnRango=(r,ini,fin)=>{ const a=Math.max(toUTC(r.desde),toUTC(ini)), b=Math.min(toUTC(r.hasta),toUTC(fin)); return b<a?0:Math.round((b-a)/864e5)+1; };
+const finDeMes=(a,m)=>`${a}-${pad(m,2)}-${pad(new Date(Date.UTC(a,m,0)).getUTCDate(),2)}`;
+function puestoDe(r){ return (empPorLeg(r.legajo)||{}).puesto||r.puesto||"Sin puesto"; }
+function periodo(){
+  const anio=Number($("rAnio").value)||new Date().getFullYear(), m=rst.mes;
+  return m?{anio,ini:`${anio}-${pad(m,2)}-01`,fin:finDeMes(anio,m),nombre:`${MESES[m-1]} ${anio}`}:{anio,ini:`${anio}-01-01`,fin:`${anio}-12-31`,nombre:String(anio)};
+}
+function regsPeriodo(p){ return registros.filter(r=>r.legajo&&T[r.tipo]&&r.hasta>=p.ini&&r.desde<=p.fin&&(!rst.puesto||puestoDe(r)===rst.puesto)); }
+const vacio0=()=>Object.fromEntries(TIPOS.map(t=>[t.id,0]));
+
+// Tooltip compartido para todos los gráficos (data-tip lleva HTML ya escapado).
+const tip=$("tip");
+function moverTip(e){
+  const el=e.target.closest&&e.target.closest("[data-tip]");
+  if(!el){ tip.hidden=true; return; }
+  tip.innerHTML=el.dataset.tip; tip.hidden=false;
+  const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8), y=e.clientY+18+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+18;
+  tip.style.left=Math.max(8,x)+"px"; tip.style.top=y+"px";
+}
+document.addEventListener("pointermove",moverTip);
+document.addEventListener("pointerdown",moverTip);
+const tipFilas=(titulo,vals)=>esc(`<b>${esc(titulo)}</b>`+TIPOS.filter(t=>vals[t.id]).map(t=>`<div class="tip-f"><i style="background:${t.color}"></i>${t.nombre}<span>${vals[t.id]} día${vals[t.id]==1?"":"s"}</span></div>`).join("")+
+  (Object.values(vals).some(Boolean)?`<div class="tip-f tot">Total<span>${Object.values(vals).reduce((a,b)=>a+b,0)} días</span></div>`:`<div class="tip-f">Sin novedades</div>`));
+const leyenda=()=>TIPOS.map(t=>`<span><i style="background:${t.color}"></i>${t.nombre}</span>`).join("");
+
+let clipN=0;
+function graficoMeses(datos,{alto=240,resaltar=0,chico=false}={}){
+  const W=640,H=alto,pl=chico?26:34,pr=6,pt=16,pb=24,pw=W-pl-pr,ph=H-pt-pb;
+  const tots=datos.map(v=>Object.values(v).reduce((a,b)=>a+b,0)), max=Math.max(...tots);
+  if(!max) return `<div class="tb-vacio">Sin novedades en este período.</div>`;
+  const paso=max<=4?1:max<=10?2:max<=25?5:max<=50?10:max<=125?25:50, top=Math.ceil(max/paso)*paso;
+  const y=v=>pt+ph-(v/top)*ph, col=pw/12, bw=Math.min(chico?22:30,col*.58);
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="svg-g" role="img" aria-label="Días por mes">`;
+  for(let v=0;v<=top;v+=paso) s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" class="g-grid${v?"":" base"}"/><text x="${pl-6}" y="${y(v)+4}" class="g-eje" text-anchor="end">${v}</text>`;
+  const iMax=tots.indexOf(max);
+  datos.forEach((v,i)=>{
+    const x=pl+i*col+(col-bw)/2, id="gc"+(++clipN), op=resaltar&&resaltar!==i+1?' opacity=".3"':"";
+    s+=`<g${op}><clipPath id="${id}"><rect x="${x}" y="${y(tots[i])}" width="${bw}" height="${ph-(y(tots[i])-pt)+6}" rx="4"/></clipPath><g clip-path="url(#${id})" class="g-col" style="--i:${i}">`;
+    let acc=0;
+    TIPOS.forEach(t=>{ const n=v[t.id]; if(!n) return; const y1=y(acc+n), y0=y(acc); s+=`<rect x="${x}" y="${y1}" width="${bw}" height="${Math.max(0,y0-y1)}" style="fill:${t.color}" stroke="#fff" stroke-width="2"/>`; acc+=n; });
+    s+=`</g></g>`;
+    if(i===iMax&&!chico) s+=`<text x="${x+bw/2}" y="${y(tots[i])-6}" class="g-val" text-anchor="middle">${tots[i]}</text>`;
+    s+=`<text x="${pl+i*col+col/2}" y="${H-6}" class="g-eje${resaltar===i+1?" on":""}" text-anchor="middle">${MESES[i].slice(0,chico?1:3)}</text>`;
+    s+=`<rect x="${pl+i*col}" y="${pt}" width="${col}" height="${ph}" fill="transparent" data-tip="${tipFilas(MESES[i][0].toUpperCase()+MESES[i].slice(1),v)}" data-mes="${i+1}" class="g-hit"/>`;
+  });
+  return s+`</svg>`;
+}
+// Barras horizontales: filas {label, sub, av, vals (apiladas por tipo) o valor+color}
+function barrasH(filas,{max,unidad="días",apilada=true,clic=false}={}){
+  if(!filas.length) return `<div class="tb-vacio">Sin novedades en este período.</div>`;
+  const M=max||Math.max(...filas.map(f=>apilada?Object.values(f.vals).reduce((a,b)=>a+b,0):f.valor))||1;
+  return `<div class="hb">${filas.map((f,i)=>{
+    const tot=apilada?Object.values(f.vals).reduce((a,b)=>a+b,0):f.valor;
+    const segs=apilada?TIPOS.filter(t=>f.vals[t.id]).map(t=>`<i style="width:${f.vals[t.id]/M*100}%;background:${t.color}"></i>`).join(""):`<i style="width:${f.valor/M*100}%;background:${f.color}"></i>`;
+    return `<div class="hb-f${clic?" click":""}" style="--i:${i}" ${f.leg?`data-persona="${f.leg}"`:""} data-tip="${apilada?tipFilas(f.label,f.vals):esc(`<b>${esc(f.label)}</b><div class="tip-f">${f.valor} ${unidad}</div>`)}">
+      <span class="hb-l">${f.av||""}<span><b>${esc(f.label)}</b>${f.sub?`<small>${esc(f.sub)}</small>`:""}</span></span>
+      <span class="hb-t">${segs}</span><span class="hb-v">${tot}<small> ${unidad}</small></span></div>`;
+  }).join("")}</div>`;
+}
+
+$("rAnio").addEventListener("change",renderResumen);
+$("rMes").addEventListener("change",()=>{ rst.mes=Number($("rMes").value); renderResumen(); });
+$("rPuesto").addEventListener("change",()=>{ rst.puesto=$("rPuesto").value; renderResumen(); });
+$("rBusca").addEventListener("input",renderTablaPersonas);
+$("rSoloDatos").addEventListener("change",renderTablaPersonas);
+$("gMeses").addEventListener("click",e=>{ const h=e.target.closest("[data-mes]"); if(!h) return; const m=Number(h.dataset.mes); rst.mes=rst.mes===m?0:m; renderResumen(); });
 $("rTotales").addEventListener("click",e=>{
   const b=e.target.closest(".tot[data-tipo]"); if(!b) return;
   rSel=rSel===b.dataset.tipo?null:b.dataset.tipo; rAnim=true; renderResumen();
   if(rSel) $("rDetalle").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
 });
-function renderDetalleTipo(anio){
+$("rDetalle").addEventListener("click",e=>{ if(e.target.closest("[data-cerrar-rd]")){ rSel=null; renderResumen(); return; } abrirPersonaDesde(e); });
+$("gTop").addEventListener("click",abrirPersonaDesde);
+$("rCuerpo").addEventListener("click",abrirPersonaDesde);
+$("rCab").addEventListener("click",e=>{ const th=e.target.closest("[data-col]"); if(!th) return; const c=th.dataset.col; rst.orden=rst.orden.col===c?{col:c,dir:-rst.orden.dir}:{col:c,dir:c==="nombre"||c==="leg"?1:-1}; renderTablaPersonas(); });
+$("rPersona").addEventListener("click",e=>{ if(e.target.closest("[data-cerrar-p]")){ rst.persona=null; renderPersona(); renderTablaPersonas(); } });
+function abrirPersonaDesde(e){
+  const el=e.target.closest("[data-persona]"); if(!el) return;
+  rst.persona=Number(el.dataset.persona); renderPersona(true); renderTablaPersonas();
+  $("rPersona").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+
+function renderDetalleTipo(p){
   const box=$("rDetalle");
   if(!rSel){ box.hidden=true; return; }
-  const t=T[rSel], h=hoyISO(), ini=`${anio}-01-01`, fin=`${anio}-12-31`;
-  const regs=registros.filter(r=>r.tipo===rSel&&r.hasta>=ini&&r.desde<=fin);
+  const t=T[rSel], h=hoyISO(), regs=regsPeriodo(p).filter(r=>r.tipo===rSel);
   const grupos=new Map();
   regs.forEach(r=>{ if(!grupos.has(r.legajo)) grupos.set(r.legajo,[]); grupos.get(r.legajo).push(r); });
   const filas=[...grupos.entries()].map(([leg,lista])=>{
-    const e=leg?empPorLeg(leg):null;
-    return {leg,e,lista:lista.sort((a,b)=>a.desde.localeCompare(b.desde)),dias:lista.reduce((s,r)=>s+diasEnAnio(r,anio),0),
-      hoy:lista.some(r=>r.desde<=h&&r.hasta>=h), prox:lista.some(r=>r.desde>h), nombre:e?nombreEmp(e):(lista[0].empleado||"Todo el personal")};
+    const e=empPorLeg(leg);
+    return {leg,e,lista:lista.sort((a,b)=>a.desde.localeCompare(b.desde)),dias:lista.reduce((s,r)=>s+diasEnRango(r,p.ini,p.fin),0),
+      hoy:lista.some(r=>r.desde<=h&&r.hasta>=h), prox:lista.some(r=>r.desde>h), nombre:e?nombreEmp(e):lista[0].empleado};
   }).sort((a,b)=>(b.hoy-a.hoy)||(b.dias-a.dias)||a.nombre.localeCompare(b.nombre));
-  const ahora=filas.filter(f=>f.hoy&&f.leg).length;
+  const ahora=filas.filter(f=>f.hoy).length;
   if(rAnim){ box.style.animation="none"; box.offsetHeight; box.style.animation=""; rAnim=false; }
   box.hidden=false; box.style.setProperty("--c",t.color);
   box.innerHTML=`<div class="rd-cab"><span class="ic">${svg(t.icono,2.4)}</span>
-      <div><h3>${t.nombre} en ${anio}</h3><span>${filas.filter(f=>f.leg).length} empleado(s)${ahora?` · <b>${ahora} hoy</b>`:""}</span></div>
+      <div><h3>${t.nombre} · ${esc(p.nombre)}</h3><span>${filas.length} persona${filas.length==1?"":"s"}${ahora?` · <b>${ahora} hoy</b>`:""}</span></div>
       <button class="btn chico" data-cerrar-rd style="margin-left:auto">Cerrar</button></div>`+
-    (filas.length?filas.map((f,i)=>`<div class="rd-fila" style="--i:${i}">
-      ${f.leg?`<span class="av" style="--hue:${hue(f.leg)}">${esc(iniciales(f.e||{apellido:f.nombre,nombre:""}))}</span>`:`<span class="av" style="--hue:var(--c-feriado)">${svg('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c1-3 3-5 6-5s5 2 6 5M15 15c3 0 5 2 6 5"/>',2.4)}</span>`}
+    (filas.length?filas.map((f,i)=>`<div class="rd-fila click" style="--i:${i}" data-persona="${f.leg}">
+      <span class="av" style="--hue:${hue(f.leg)}">${esc(iniciales(f.e||{apellido:f.nombre,nombre:""}))}</span>
       <div class="rd-info"><b>${esc(f.nombre)}</b>${f.hoy?` <span class="pill" style="--c:${t.color}">Hoy</span>`:f.prox?` <span class="pill" style="--c:var(--tinta-2)">Próximo</span>`:""}
-        <small>${f.leg?`Nº ${pad(f.leg,3)} · ${esc(f.e?f.e.puesto:"")}`:"Feriado general"}</small>
+        <small>Nº ${pad(f.leg,3)} · ${esc(f.e?f.e.puesto:"")}</small>
         <div class="rd-periodos">${f.lista.map(r=>`<span class="${r.desde<=h&&r.hasta>=h?"activo":r.hasta<h?"pasado":""}">${r.desde===r.hasta?fmt(r.desde):`${fmt(r.desde)} → ${fmt(r.hasta)}`}</span>`).join("")}</div></div>
       <div class="rd-dias"><b>${f.dias}</b>día${f.dias==1?"":"s"}</div></div>`).join("")
-    :`<div class="vacio">Nadie tiene ${t.nombre.toLowerCase()} cargado en ${anio}.</div>`);
+    :`<div class="vacio">Nadie tiene ${t.nombre.toLowerCase()} en ${esc(p.nombre)}.</div>`);
 }
-$("rDetalle").addEventListener("click",e=>{ if(e.target.closest("[data-cerrar-rd]")){ rSel=null; renderResumen(); } });
+
+function porPersona(p,regs){
+  const m=new Map();
+  regs.forEach(r=>{ if(!m.has(r.legajo)) m.set(r.legajo,{vals:vacio0(),veces:vacio0(),ult:""}); const o=m.get(r.legajo); o.vals[r.tipo]+=diasEnRango(r,p.ini,p.fin); o.veces[r.tipo]++; if(r.desde>o.ult) o.ult=r.desde; });
+  return m;
+}
 function renderResumen(){
   const anioAct=new Date().getFullYear();
-  const anios=[...new Set([anioAct,...registros.flatMap(r=>[+r.desde.slice(0,4),+r.hasta.slice(0,4)])])].sort((a,b)=>b-a);
+  const anios=[...new Set([anioAct,...ANIOS,...registros.flatMap(r=>[+r.desde.slice(0,4),+r.hasta.slice(0,4)])])].sort((a,b)=>b-a);
   const elegido=Number($("rAnio").value)||anioAct;
   $("rAnio").innerHTML=anios.map(a=>`<option ${a===elegido?"selected":""}>${a}</option>`).join("");
-  const tot=totalesDe(registros.filter(r=>r.legajo!==0),elegido);
-  if(!$("rTotales").children.length) $("rTotales").innerHTML=TIPOS.map((t,i)=>`<button class="tot" data-tipo="${t.id}" aria-pressed="false" style="--c:${t.color};--i:${i}"><b data-t="${t.id}">0</b>${t.nombre}<small>Tocá para ver quiénes</small></button>`).join("");
-  TIPOS.forEach(t=>contar($("rTotales").querySelector(`[data-t="${t.id}"]`),tot[t.id]));
+  $("rMes").innerHTML=`<option value="0">Todo el año</option>`+MESES.map((x,i)=>`<option value="${i+1}" ${rst.mes===i+1?"selected":""}>${x[0].toUpperCase()+x.slice(1)}</option>`).join("");
+  $("rPuesto").innerHTML=`<option value="">Todos</option>`+puestos().map(x=>`<option ${x===rst.puesto?"selected":""}>${esc(x)}</option>`).join("");
+  const p=periodo(), regs=regsPeriodo(p), pp=porPersona(p,regs);
+  const activos=empleados.filter(e=>e.activo!==false&&(!rst.puesto||e.puesto===rst.puesto)).length;
+  $("rLead").innerHTML=cargoReg?`<b>${pp.size}</b> de ${activos} persona${activos==1?"":"s"}${rst.puesto?` (${esc(rst.puesto)})`:""} tuvieron alguna novedad en <b>${esc(p.nombre)}</b>.`:"Cargando…";
+  if(!$("rTotales").children.length) $("rTotales").innerHTML=TIPOS.map((t,i)=>`<button class="tot" data-tipo="${t.id}" aria-pressed="false" style="--c:${t.color};--i:${i}"><span class="tot-n">${t.nombre}</span><b data-t="${t.id}">0</b><span class="tot-u">días</span><small data-s="${t.id}"></small></button>`).join("");
+  TIPOS.forEach(t=>{
+    const l=regs.filter(r=>r.tipo===t.id), dias=l.reduce((s,r)=>s+diasEnRango(r,p.ini,p.fin),0), per=new Set(l.map(r=>r.legajo)).size;
+    contar($("rTotales").querySelector(`[data-t="${t.id}"]`),dias);
+    $("rTotales").querySelector(`[data-s="${t.id}"]`).textContent=`${per} persona${per==1?"":"s"} · ${l.length} ${l.length==1?"vez":"veces"}`;
+  });
   $("rTotales").querySelectorAll(".tot").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tipo===rSel));
-  renderDetalleTipo(elegido);
-  const fer=registros.filter(r=>r.legajo===0).reduce((s,r)=>s+diasEnAnio(r,elegido),0);
-  $("rFeriados").textContent=fer?`Además, ${fer} día(s) de feriado general para todo el personal.`:"";
-  $("rCab").innerHTML=`<tr><th class="num">Nº</th><th>Empleado</th><th>Puesto</th>${TIPOS.map(t=>`<th class="num">${t.nombre}</th>`).join("")}<th class="num">Total</th></tr>`;
-  $("rCuerpo").innerHTML=empleados.length?empleados.map(e=>{
-    const o=totalesDe(registros.filter(r=>r.legajo===e.legajo),elegido),s=Object.values(o).reduce((a,b)=>a+b,0);
-    return `<tr class="${e.activo===false?"baja":""}"><td class="num">${pad(e.legajo,3)}</td><td>${esc(nombreEmp(e))}</td><td>${esc(e.puesto)}</td>${TIPOS.map(t=>`<td class="num">${o[t.id]||'<span class="cero">0</span>'}</td>`).join("")}<td class="num"><b>${s}</b></td></tr>`;
-  }).join(""):`<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--tinta-2)">${cargoEmp?"Sin empleados.":"Cargando…"}</td></tr>`;
+  renderDetalleTipo(p);
+  // Días por mes: siempre el año completo; el mes elegido queda resaltado.
+  const regsA=registros.filter(r=>r.legajo&&T[r.tipo]&&r.hasta>=`${p.anio}-01-01`&&r.desde<=`${p.anio}-12-31`&&(!rst.puesto||puestoDe(r)===rst.puesto));
+  const meses=Array.from({length:12},(_,i)=>{ const o=vacio0(), ini=`${p.anio}-${pad(i+1,2)}-01`, fin=finDeMes(p.anio,i+1); regsA.forEach(r=>{ o[r.tipo]+=diasEnRango(r,ini,fin); }); return o; });
+  $("leyMeses").innerHTML=leyenda(); $("leyPuestos").innerHTML=leyenda();
+  $("gMeses").innerHTML=graficoMeses(meses,{resaltar:rst.mes});
+  $("gPersonas").innerHTML=barrasH(TIPOS.map(t=>({label:t.nombre,valor:new Set(regs.filter(r=>r.tipo===t.id).map(r=>r.legajo)).size,color:t.color})).filter(f=>f.valor),{apilada:false,unidad:"personas",max:Math.max(1,activos)});
+  const pu=new Map(); regs.forEach(r=>{ const k=puestoDe(r); if(!pu.has(k)) pu.set(k,vacio0()); pu.get(k)[r.tipo]+=diasEnRango(r,p.ini,p.fin); });
+  const sumar0=v=>Object.values(v).reduce((x,y)=>x+y,0);
+  $("gPuestos").innerHTML=barrasH([...pu.entries()].map(([k,v])=>({label:k,vals:v})).sort((a,b)=>sumar0(b.vals)-sumar0(a.vals)));
+  const top=[...pp.entries()].map(([leg,o])=>({leg,vals:{descanso:0,vacaciones:0,ausencia:o.vals.ausencia,enfermedad:o.vals.enfermedad}})).filter(f=>f.vals.ausencia+f.vals.enfermedad>0)
+    .sort((a,b)=>(b.vals.ausencia+b.vals.enfermedad)-(a.vals.ausencia+a.vals.enfermedad)).slice(0,10)
+    .map(f=>{ const e=empPorLeg(f.leg)||{apellido:"?",nombre:"",puesto:""}; return {...f,label:nombreEmp(e),sub:e.puesto,av:`<span class="av" style="--hue:${hue(f.leg)}">${esc(iniciales(e))}</span>`}; });
+  $("gTop").innerHTML=top.length?barrasH(top,{clic:true}):`<div class="tb-vacio">Nadie se ausentó ni faltó por enfermedad en ${esc(p.nombre)}.</div>`;
+  renderTablaPersonas(); renderPersona();
+}
+function renderTablaPersonas(){
+  const p=periodo(), pp=porPersona(p,regsPeriodo(p)), q=$("rBusca").value.trim(), solo=$("rSoloDatos").checked;
+  const cols=[["leg","Nº","num"],["nombre","Persona",""],...TIPOS.map(t=>[t.id,t.nombre,"num"]),["total","Total","num"],["ult","Última novedad",""]];
+  $("rCab").innerHTML=`<tr>${cols.map(([k,n,c])=>`<th class="${c} ord" data-col="${k}" aria-sort="${rst.orden.col===k?(rst.orden.dir>0?"ascending":"descending"):"none"}">${n}${rst.orden.col===k?(rst.orden.dir>0?" ▲":" ▼"):""}</th>`).join("")}</tr>`;
+  let filas=empleados.filter(e=>(!rst.puesto||e.puesto===rst.puesto)&&coincide(e,q)).map(e=>{ const o=pp.get(e.legajo)||{vals:vacio0(),veces:vacio0(),ult:""}; return {e,...o,total:Object.values(o.vals).reduce((a,b)=>a+b,0)}; });
+  if(solo) filas=filas.filter(f=>f.total);
+  const {col,dir}=rst.orden, val=f=>col==="leg"?f.e.legajo:col==="nombre"?nombreEmp(f.e):col==="total"?f.total:col==="ult"?f.ult:f.vals[col];
+  filas.sort((a,b)=>{ const x=val(a),y=val(b); return (typeof x==="string"?x.localeCompare(y):x-y)*dir||a.e.legajo-b.e.legajo; });
+  const maxT=Math.max(1,...filas.map(f=>f.total));
+  $("rCuerpo").innerHTML=filas.length?filas.map(f=>`<tr class="click ${f.e.activo===false?"baja":""}${rst.persona===f.e.legajo?" sel":""}" data-persona="${f.e.legajo}">
+    <td class="num">${pad(f.e.legajo,3)}</td>
+    <td><span class="quien-s"><span class="av" style="--hue:${hue(f.e.legajo)}">${esc(iniciales(f.e))}</span><span>${esc(nombreEmp(f.e))}<small>${esc(f.e.puesto)}</small></span></span></td>
+    ${TIPOS.map(t=>`<td class="num">${f.vals[t.id]?`${f.vals[t.id]}<small class="veces">${f.veces[t.id]} ${f.veces[t.id]==1?"vez":"veces"}</small>`:'<span class="cero">0</span>'}</td>`).join("")}
+    <td class="num"><b>${f.total}</b><span class="mini-bar">${TIPOS.filter(t=>f.vals[t.id]).map(t=>`<i style="width:${f.vals[t.id]/maxT*100}%;background:${t.color}"></i>`).join("")}</span></td>
+    <td>${f.ult?fmt(f.ult):'<span class="cero">—</span>'}</td></tr>`).join("")
+    :`<tr><td colspan="${cols.length}" style="text-align:center;padding:30px;color:var(--tinta-2)">${cargoEmp?"Nadie coincide.":"Cargando…"}</td></tr>`;
+}
+function renderPersona(nueva){
+  const box=$("rPersona"), e=rst.persona?empPorLeg(rst.persona):null;
+  if(!e){ box.hidden=true; return; }
+  const p=periodo(), todos=registros.filter(r=>r.legajo===e.legajo&&T[r.tipo]).sort((a,b)=>b.desde.localeCompare(a.desde));
+  const enP=todos.filter(r=>r.hasta>=p.ini&&r.desde<=p.fin);
+  const meses=Array.from({length:12},(_,i)=>{ const o=vacio0(), ini=`${p.anio}-${pad(i+1,2)}-01`, fin=finDeMes(p.anio,i+1); todos.forEach(r=>{ o[r.tipo]+=diasEnRango(r,ini,fin); }); return o; });
+  box.hidden=false;
+  if(nueva){ box.style.animation="none"; box.offsetHeight; box.style.animation=""; }
+  let hist="", ult="";
+  todos.forEach((r,i)=>{ const k=r.desde.slice(0,7); if(k!==ult){ hist+=`<div class="ph-mes">${MESES[Number(k.slice(5))-1]} ${k.slice(0,4)}</div>`; ult=k; }
+    const t=T[r.tipo], st=estadoReg(r);
+    hist+=`<div class="ph-f" style="--c:${t.color};--i:${i}"><span class="ph-d"><b>${r.desde.slice(8)}</b>${MESES[Number(r.desde.slice(5,7))-1].slice(0,3)}</span>
+      <div style="min-width:0"><span class="pill" style="--c:${t.color}">${t.nombre}</span> <b>${r.dias} día${r.dias==1?"":"s"}</b>${r.desde!==r.hasta?` <small>· hasta ${fmt(r.hasta)}</small>`:""}${r.nota?`<small class="ph-nota">${esc(r.nota)}</small>`:""}<div class="est-reg ${st.k}">${esc(st.txt)}</div></div></div>`; });
+  box.innerHTML=`<div class="ficha-cab"><span class="av" style="--hue:${hue(e.legajo)};width:58px;height:58px;font-size:1.2rem;border-radius:18px">${esc(iniciales(e))}</span>
+      <div><h3>${esc(nombreEmp(e))}</h3><span style="font-weight:700;color:var(--tinta-2)">Nº ${pad(e.legajo,3)} · ${esc(e.puesto)}${e.ingreso?` · ingresó el ${fmt(e.ingreso)}`:""}</span></div>
+      <button class="btn" data-cerrar-p style="margin-left:auto">Cerrar</button></div>
+    <div class="totales">${TIPOS.map((t,i)=>{ const l=enP.filter(r=>r.tipo===t.id), d=l.reduce((s,r)=>s+diasEnRango(r,p.ini,p.fin),0); return `<div class="tot" style="--c:${t.color};--i:${i}"><span class="tot-n">${t.nombre}</span><b>${d}</b><span class="tot-u">días</span><small>${l.length} ${l.length==1?"vez":"veces"} · ${esc(p.nombre)}</small></div>`; }).join("")}</div>
+    <div class="p-grid"><div><div class="g-cab"><h2 style="font-size:1rem">Días por mes · ${p.anio}</h2><div class="leyenda-g">${leyenda()}</div></div>${graficoMeses(meses,{alto:180,resaltar:rst.mes,chico:true})}</div>
+      <div><h2 style="font-size:1rem;margin:0 0 8px">Historial completo (${todos.length})</h2><div class="ph">${hist||`<div class="tb-vacio">Sin registros.</div>`}</div></div></div>`;
 }
 
 function render(){
