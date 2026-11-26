@@ -1797,7 +1797,7 @@ const FIRESTORE_DATABASE_ID="default";
 // Toda la asistencia vive debajo de este documento, separada de entregas, monitoreo y hoja de ruta.
 const RAIZ="asistencia/datos/";
 async function conectarFirebase(){
-  if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  if(!firebase.apps.some(function(a){return a.name==="[DEFAULT]"})) firebase.initializeApp(firebaseConfig);
   await firebase.auth().signInAnonymously();
   const app=firebase.app();
   const modular=app._delegate.container.getProvider("firestore").getImmediate({identifier:FIRESTORE_DATABASE_ID});
